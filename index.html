@@ -370,64 +370,269 @@
     (function () {
       // ------- HARDCODED DATA (exactly as provided)
       const stockSectors = {
-        "NIFTY IT": [
-          "PERSISTENT", "COFORGE", "HCLTECH", "OFSS", "TCS", "INFY", "TECHM", "TATAELXSI", "WIPRO", "LTIM", "KPITTECH", "MPHASIS", "TATATECH"
-        ],
-        "NIFTY METAL": [
-          "HINDZINC", "VEDL", "HINDALCO", "NATIONALUM", "SAIL", "JINDALSTEL", "APLAPOLLO", "JSWSTEEL", "TATASTEEL", "NMDC", "COALINDIA"
-        ],
-        "NIFTY CONSUMER TECH": [
-          "NYKAA", "PAYTM", "SWIGGY", "ETERNAL", "NAUKRI", "POLICYBZR"
-        ],
-        "NIFTY FINANCIAL SERVICES": [
-          "LTF", "SAMMAANCAP", "MCX", "HDFCLIFE", "JIOFIN", "ABCAPITAL", "CHOLAFIN", "BAJAJHLDNG", "RECLTD", "360ONE", "LICI", "ANGELONE", "LICHSGFIN", "ICICIGI", "NUVAMA", "MUTHOOTFIN", "BAJFINANCE", "PNBHOUSING", "PFC", "BAJAJFINSV", "SBILIFE", "BSE", "CDSL", "SHRIRAMFIN", "HDFCAMC", "KFINTECH", "MFSL", "ICICIPRULI", "CAMS", "IEX", "SBICARD", "MANAPPURAM", "IRFC"
-        ],
-        "NIFTY INFRASTRUCTURE": [
-          "GMRAIRPORT", "IDEA", "BDL", "ADANIPORTS", "ABB", "SOLARINDS", "RVNL", "BHARTIARTL", "MAZDOCK", "DELHIVERY", "NBCC", "HAL", "CUMMINSIND", "SIEMENS", "LT", "BHEL", "CONCOR", "INDIGO", "CGPOWER", "INDUSTOWER", "POWERINDIA", "BEL"
-        ],
-        "NIFTY REALTY": [
-          "GODREJPROP", "DLF", "LODHA", "PHOENIXLTD", "PRESTIGE", "OBEROIRLTY"
-        ],
-        "NIFTY ENERGY": [
-          "IREDA", "POWERGRID", "SUZLON", "ADANIENSOL", "ADANIGREEN", "TORNTPOWER", "TATAPOWER", "JSWENERGY", "NTPC", "NHPC", "WAAREEENER", "PREMIERENE"
-        ],
-        "NIFTY COMMODITIES": [
-          "SUPREMEIND", "PIDILITIND", "UPL", "ADANIENT", "GRASIM", "SRF", "DALBHARAT", "AMBUJACEM", "ULTRACEMCO", "PIIND", "SHREECEM"
-        ],
-        "NIFTY CONSUMER DURABLES": [
-          "KAYNES", "KEI", "VOLTAS", "CROMPTON", "HAVELLS", "PAGEIND", "AMBER", "BLUESTARCO", "PGEL", "DIXON", "TITAN", "ASTRAL", "ASIANPAINT", "POLYCAB"
-        ],
-        "NIFTY BANK": [
-          "IDFCFIRSTB", "ICICIBANK", "AXISBANK", "SBIN", "INDUSINDBK", "FEDERALBNK", "AUBANK", "HDFCBANK", "BANDHANBNK", "YESBANK", "KOTAKBANK"
-        ],
-        "NIFTY RETAIL": [
-          "DMART", "KALYANKJIL", "TRENT"
-        ],
-        "NIFTY PHARMA": [
-          "LUPIN", "LAURUSLABS", "MANKIND", "SUNPHARMA", "GLENMARK", "TORNTPHARM", "BIOCON", "PPLPHARMA", "ALKEM", "AUROPHARMA", "SYNGENE", "CIPLA", "DIVISLAB", "ZYDUSLIFE", "DRREDDY"
-        ],
         "NIFTY AUTO": [
-          "EXIDEIND", "MOTHERSON", "BHARATFORG", "TIINDIA", "UNOMINDA", "BAJAJ-AUTO", "BOSCHLTD", "SONACOMS", "ASHOKLEY", "TMPV", "M&M", "EICHERMOT", "HEROMOTOCO", "TVSMOTOR", "MARUTI"
+          "MARUTI",
+          "M&M",
+          "BAJAJ-AUTO",
+          "EICHERMOT",
+          "TVSMOTOR",
+          "HEROMOTOCO",
+          "ASHOKLEY",
+          "TATAMOTORS",
+          "MOTHERSON",
+          "BOSCHLTD",
+          "UNOMINDA",
+          "TIINDIA",
+          "SONACOMS",
+          "EXIDEIND"
         ],
+
+        "NIFTY BANK": [
+          "HDFCBANK",
+          "ICICIBANK",
+          "AXISBANK",
+          "KOTAKBANK",
+          "INDUSINDBK",
+          "AUBANK",
+          "FEDERALBNK",
+          "IDFCFIRSTB",
+          "BANDHANBNK"
+        ],
+
+        "NIFTY PRIVATE BANK": [
+          "YESBANK",
+          "RBLBANK",
+          "CSBBANK"
+        ],
+
+        "NIFTY PSU BANK": [
+          "SBIN",
+          "BANKBARODA",
+          "PNB",
+          "CANBK",
+          "UNIONBANK",
+          "INDIANB"
+        ],
+
+        "NIFTY FINANCIAL SERVICES": [
+          "BAJFINANCE",
+          "BAJAJFINSV",
+          "SBILIFE",
+          "HDFCLIFE",
+          "ICICIPRULI",
+          "ICICIGI",
+          "SBICARD",
+          "SHRIRAMFIN",
+          "CHOLAFIN",
+          "MUTHOOTFIN",
+          "LICHSGFIN",
+          "PFC",
+          "RECLTD",
+          "IRFC",
+          "IIFL",
+          "MFSL",
+          "ABCAPITAL",
+          "ABFRL",
+          "LTF",
+          "JIOFIN",
+          "PAYTM",
+          "POLICYBZR",
+          "NYKAA",
+          "ANGELONE",
+          "KFINTECH",
+          "360ONE",
+          "CAMS",
+          "CDSL",
+          "BSE"
+        ],
+
+        "NIFTY IT": [
+          "TCS",
+          "INFY",
+          "HCLTECH",
+          "WIPRO",
+          "TECHM",
+          "LTIM",
+          "PERSISTENT",
+          "COFORGE",
+          "MPHASIS",
+          "OFSS",
+          "LTTS",
+          "KPITTECH",
+          "TATAELXSI"
+        ],
+
+        "NIFTY PHARMA": [
+          "SUNPHARMA",
+          "DIVISLAB",
+          "TORNTPHARM",
+          "DRREDDY",
+          "CIPLA",
+          "LUPIN",
+          "ZYDUSLIFE",
+          "AUROPHARMA",
+          "ALKEM",
+          "BIOCON",
+          "GLENMARK",
+          "ABBOTINDIA",
+          "LAURUSLABS",
+          "IPCALAB",
+          "AJANTPHARM",
+          "JBCHEPHARM",
+          "GLAND",
+          "WOCKPHARMA",
+          "MANKIND",
+          "GRANULES",
+          "NATCOPHARM"
+        ],
+
         "NIFTY HEALTHCARE": [
-          "APOLLOHOSP", "FORTIS", "MAXHEALTH"
+          "APOLLOHOSP",
+          "MAXHEALTH",
+          "FORTIS"
         ],
+
         "NIFTY FMCG": [
-          "DABUR", "ITC", "NESTLEIND", "HINDUNILVR", "TATACONSUM", "VBL", "UNITDSPR", "COLPAL", "BRITANNIA", "GODREJCP", "PATANJALI", "JUBLFOOD", "MARICO"
+          "HINDUNILVR",
+          "ITC",
+          "NESTLEIND",
+          "BRITANNIA",
+          "TATACONSUM",
+          "VBL",
+          "GODREJCP",
+          "DABUR",
+          "MARICO",
+          "COLPAL",
+          "UNITDSPR",
+          "UBL",
+          "EMAMILTD",
+          "RADICO"
         ],
-        "NIFTY PRIVATEBANK": [
-          "RBLBANK"
+
+        "NIFTY CONSUMER DURABLES": [
+          "TITAN",
+          "ASIANPAINT",
+          "DMART",
+          "TRENT",
+          "NAUKRI",
+          "DIXON",
+          "HAVELLS",
+          "VOLTAS",
+          "BLUESTARCO",
+          "AMBER",
+          "CROMPTON",
+          "CENTURYPLY",
+          "KAJARIACER",
+          "VGUARD",
+          "WHIRLPOOL",
+          "BATAINDIA",
+          "KALYANKJIL",
+          "METROPOLIS",
+          "RELAXO",
+          "PAGEIND"
         ],
-        "NIFTY OIL&GAS": [
-          "HINDPETRO", "IOC", "BPCL", "RELIANCE", "PETRONET", "GAIL", "OIL", "ONGC"
+
+        "NIFTY METAL": [
+          "JSWSTEEL",
+          "TATASTEEL",
+          "HINDALCO",
+          "VEDL",
+          "NMDC",
+          "SAIL",
+          "JINDALSTEL",
+          "HINDZINC",
+          "NATIONALUM",
+          "APLAPOLLO",
+          "WELCORP",
+          "JSL",
+          "HINDCOPPER",
+          "ADANIENT"
         ],
-        "OTHER": [
-          "HUDCO", "INOXWIND"
+
+        "NIFTY OIL AND GAS": [
+          "RELIANCE",
+          "ONGC",
+          "IOC",
+          "BPCL",
+          "GAIL",
+          "HINDPETRO",
+          "OIL",
+          "PETRONET",
+          "IGL",
+          "ATGL",
+          "GUJGASLTD"
         ],
-        "NIFTY PSUBANK": [
-          "INDIANB", "UNIONBANK", "CANBK", "BANKINDIA", "PNB", "BANKBARODA"
+
+        "NIFTY ENERGY": [
+          "NTPC",
+          "POWERGRID",
+          "ADANIPOWER",
+          "TATAPOWER",
+          "TORNTPOWER",
+          "JSWENERGY",
+          "NHPC",
+          "SJVN",
+          "NLCINDIA",
+          "SUZLON",
+          "ABB",
+          "SIEMENS",
+          "CGPOWER",
+          "BHEL",
+          "THERMAX"
         ],
-        "NIFTY SERVICES": [
+
+        "NIFTY CHEMICALS": [
+          "PIDILITIND",
+          "SRF",
+          "UPL",
+          "PIIND",
+          "DEEPAKNTR",
+          "NAVINFLUOR",
+          "FLUOROCHEM",
+          "BALRAMCHIN",
+          "TATACHEM"
+        ],
+
+        "NIFTY REALTY": [
+          "DLF",
+          "LODHA",
+          "GODREJPROP",
+          "OBEROIRLTY",
+          "PHOENIXLTD",
+          "PRESTIGE",
+          "BRIGADE",
+          "SOBHA",
+          "ANANTRAJ"
+        ],
+
+        "NIFTY MEDIA": [
+          "ZEEL",
+          "SUNTV",
+          "PVRINOX",
+          "SAREGAMA"
+        ],
+
+        "NIFTY INFRASTRUCTURE": [
+          "ADANIPORTS",
+          "RVNL",
+          "CONCOR",
+          "DELHIVERY",
+          "GMRAIRPORT",
+          "HUDCO",
+          "NBCC"
+        ],
+        "NIFTY DEFENCE": [
+          "BEL",
+          "HAL",
+          "MAZDOCK",
+          "BDL",
+          "SOLARINDS",
+        ],
+        "NIFTY MISC": [
+          "MCX",
+          "KEI",
+          "POLYCAB",
+          "KAYNES",
           "INDHOTEL"
         ]
       };
