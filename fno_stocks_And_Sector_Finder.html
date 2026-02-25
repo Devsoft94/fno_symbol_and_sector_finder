@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSE FnO stock · sector toolkit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #eef2f6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .app-card {
+      max-width: 1100px;
+      width: 100%;
+      background: white;
+      border-radius: 4px;
+      /* consistent 4px */
+      box-shadow: 0 10px 25px -8px rgba(0, 20, 40, 0.2);
+      padding: 1.5rem 1.2rem;
+      border: 1px solid #d9e2ef;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1f3a5f;
+      /* margin-bottom: 0.2rem; */
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+
+    }
+
+    .subhead {
+      color: #476b8f;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid #7b9fc7;
+      padding-left: 0.75rem;
+      background: #f5f9ff;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.4;
+    }
+
+    /* two search panels side by side (responsive) */
+    .search-panels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .panel {
+      flex: 1 1 260px;
+      background: #f9fcff;
+      border: 1px solid #cfddee;
+      border-radius: 4px;
+      padding: 1rem 1rem 1.2rem 1rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+      color: #1e3c61;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .panel-title span {
+      background: #dbe8f8;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #113355;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      border: 1px solid #bccde0;
+      border-radius: 4px;
+      background: white;
+      transition: 0.1s;
+    }
+
+    .input-row:focus-within {
+      border-color: #2f5f9e;
+      box-shadow: 0 0 0 2px #e3edfc;
+    }
+
+    .input-icon {
+      padding: 0 0.6rem;
+      color: #5f7fa3;
+      font-size: 1rem;
+
+    }
+
+    .input-row input {
+      width: 100%;
+      padding: 0.6rem 0.6rem 0.6rem 0;
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #101f33;
+      outline: none;
+    }
+
+    .input-row input::placeholder {
+      color: #9eb2cc;
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+
+    .btn-sm {
+      width: 100%;
+      background: #1f3a5f;
+      /* border: none; */
+      color: white;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 1px solid #2d5783;
+      letter-spacing: 0.2px;
+      align-self: flex-start;
+      white-space: nowrap;
+    }
+
+    .btn-sm:hover {
+      background: #2a4b78;
+    }
+
+    .btn-sm:active {
+      background: #143253;
+    }
+
+    /* result areas small */
+    .result-box {
+      background: #ffffff;
+      border: 1px solid #d3e0f0;
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      min-height: 3.8rem;
+      box-shadow: inset 0 1px 3px #00000008;
+    }
+
+    .sector-badge-sm {
+      width: 100%;
+      text-align: center;
+      background: #1f3a5f;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.2rem 1rem;
+      border-radius: 4px;
+      display: inline-block;
+      border: 1px solid #6e96c2;
+      margin-top: 12px;
+    }
+
+    .stock-list-sm {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .stock-chip {
+      background: #e5effb;
+      padding: 0.2rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #12315a;
+      border: 1px solid #b6cfec;
+    }
+
+    .error-msg-sm {
+      color: #bc2e2a;
+      background: #ffeae9;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      border-left: 3px solid #bc2e2a;
+    }
+
+    .info-hint {
+      color: #35638f;
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    /* stock catalog (small) */
+    .catalog {
+      margin-top: 1.8rem;
+      border-top: 1px dashed #bacfe6;
+      padding-top: 1.2rem;
+    }
+
+    .catalog-header {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1c3f62;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .catalog-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 0.2rem 0.1rem;
+      background: #f8fafd;
+      border-radius: 4px;
+      border: 1px solid #cfdef1;
+      scrollbar-width: thin;
+    }
+
+    .catalog-tiles .tile-item {
+      background: white;
+      border: 1px solid #c6daf2;
+      border-radius: 4px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #203e61;
+      cursor: default;
+      box-shadow: 0 1px 2px #cadef5;
+    }
+
+    .tile-item strong {
+      background: #e2edfd;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      margin-left: 0.3rem;
+      font-size: 0.65rem;
+      color: #133a63;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #59748f;
+      text-align: center;
+      border-top: 1px solid #c5d8ef;
+      padding-top: 0.8rem;
+    }
+
+    .pin_icon,
+    .tag_icon {
+      opacity: 0.6;
+      margin-top: 4px;
+    }
+
+    .pin_icon {
+      margin-top: 6px;
+      rotate: 45deg;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-card">
+    <h1 style="text-align: center; margin-bottom: 12px;">Sector & FnO stocks Finder</h1>
+    <!-- <div class="subhead">two boxes: symbol → sector / sector → stock list (hardcoded nifty + other)</div> -->
+
+    <!-- two search panels -->
+    <div class="search-panels">
+      <!-- left: symbol search -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>1</span> search by symbol
+        </div>
+        <div class="input-group">
+          <div class="input-row">
+            <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
+                width="24px" fill="#434343" class="pin_icon">
+                <path
+                  d="m640-480 80 80v80H520v240l-40 40-40-40v-240H240v-80l80-80v-280h-40v-80h400v80h-40v280Zm-286 80h252l-46-46v-314H400v314l-46 46Zm126 0Z" />
+              </svg></span>
+            <input type="text" id="symbolInput" placeholder="e.g. TCS, HDFCBANK, nykaa" value="" autocomplete="off">
+          </div>
+          <button class="btn-sm" id="searchSymbolBtn">find sector</button>
+        </div>
+        <div id="symbolResult" class="result-box">
+          <span style="color:#6b8eb0;">⏎ symbol result</span>
+        </div>
+        <div class="info-hint">case‑insensitive · exact match</div>
+      </div>
+
+      <!-- right: sector search -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>2</span> search by sector
+        </div>
+        <div class="input-group">
+          <div class="input-row">
+            <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960"
+                width="20px" fill="#434343" class="tag_icon">
+                <path
+                  d="M446-80q-15 0-30-6t-27-18L103-390q-12-12-17.5-26.5T80-446q0-15 5.5-30t17.5-27l352-353q11-11 26-17.5t31-6.5h287q33 0 56.5 23.5T879-800v287q0 16-6 30.5T856-457L503-104q-12 12-27 18t-30 6Zm0-80 353-354v-286H513L160-446l286 286Zm253-480q25 0 42.5-17.5T759-700q0-25-17.5-42.5T699-760q-25 0-42.5 17.5T639-700q0 25 17.5 42.5T699-640ZM480-480Z" />
+              </svg></span>
+            <input type="text" id="sectorInput" placeholder="e.g. NIFTYIT, OTHER, NIFTYBANK" value=""
+              autocomplete="off">
+          </div>
+          <button class="btn-sm" id="searchSectorBtn">list stocks</button>
+        </div>
+        <div id="sectorResult" class="result-box">
+          <span style="color:#6b8eb0;">⏎ stocks will appear here</span>
+        </div>
+        <div class="info-hint">sector name as in data (case‑insensitive)</div>
+      </div>
+    </div>
+
+    <!-- small catalog (all sectors / preview) -->
+    <div class="catalog">
+      <div class="catalog-header">
+        <span>📋 All sectors preview <i style="font-size: 12px;color: #7a7b7e;">(16 Sectors)</i></span>
+        <span id="stockCountBadge"
+          style="background:#deebff; padding:0.1rem 1rem; border-radius:4px; font-size:0.7rem;">0 stocks</span>
+      </div>
+      <div class="catalog-tiles" id="catalogContainer"></div>
+    </div>
+
+    <div class="footer-note">
+      ⚡ Everything made with love @Devsoft · compact · data frozen from given JSON
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // ------- HARDCODED DATA (exactly as provided)
+      const stockSectors = {
+        "NIFTY IT": [
+          "PERSISTENT", "COFORGE", "HCLTECH", "OFSS", "TCS", "INFY", "TECHM", "TATAELXSI", "WIPRO", "LTIM", "KPITTECH", "MPHASIS", "TATATECH"
+        ],
+        "NIFTY METAL": [
+          "HINDZINC", "VEDL", "HINDALCO", "NATIONALUM", "SAIL", "JINDALSTEL", "APLAPOLLO", "JSWSTEEL", "TATASTEEL", "NMDC", "COALINDIA"
+        ],
+        "NIFTY CONSUMER TECH": [
+          "NYKAA", "PAYTM", "SWIGGY", "ETERNAL", "NAUKRI", "POLICYBZR"
+        ],
+        "NIFTY FINANCIAL SERVICES": [
+          "LTF", "SAMMAANCAP", "MCX", "HDFCLIFE", "JIOFIN", "ABCAPITAL", "CHOLAFIN", "BAJAJHLDNG", "RECLTD", "360ONE", "LICI", "ANGELONE", "LICHSGFIN", "ICICIGI", "NUVAMA", "MUTHOOTFIN", "BAJFINANCE", "PNBHOUSING", "PFC", "BAJAJFINSV", "SBILIFE", "BSE", "CDSL", "SHRIRAMFIN", "HDFCAMC", "KFINTECH", "MFSL", "ICICIPRULI", "CAMS", "IEX", "SBICARD", "MANAPPURAM", "IRFC"
+        ],
+        "NIFTY INFRASTRUCTURE": [
+          "GMRAIRPORT", "IDEA", "BDL", "ADANIPORTS", "ABB", "SOLARINDS", "RVNL", "BHARTIARTL", "MAZDOCK", "DELHIVERY", "NBCC", "HAL", "CUMMINSIND", "SIEMENS", "LT", "BHEL", "CONCOR", "INDIGO", "CGPOWER", "INDUSTOWER", "POWERINDIA", "BEL"
+        ],
+        "NIFTY REALTY": [
+          "GODREJPROP", "DLF", "LODHA", "PHOENIXLTD", "PRESTIGE", "OBEROIRLTY"
+        ],
+        "NIFTY ENERGY": [
+          "IREDA", "POWERGRID", "SUZLON", "ADANIENSOL", "ADANIGREEN", "TORNTPOWER", "TATAPOWER", "JSWENERGY", "NTPC", "NHPC", "WAAREEENER", "PREMIERENE"
+        ],
+        "NIFTY COMMODITIES": [
+          "SUPREMEIND", "PIDILITIND", "UPL", "ADANIENT", "GRASIM", "SRF", "DALBHARAT", "AMBUJACEM", "ULTRACEMCO", "PIIND", "SHREECEM"
+        ],
+        "NIFTY CONSUMER DURABLES": [
+          "KAYNES", "KEI", "VOLTAS", "CROMPTON", "HAVELLS", "PAGEIND", "AMBER", "BLUESTARCO", "PGEL", "DIXON", "TITAN", "ASTRAL", "ASIANPAINT", "POLYCAB"
+        ],
+        "NIFTY BANK": [
+          "IDFCFIRSTB", "ICICIBANK", "AXISBANK", "SBIN", "INDUSINDBK", "FEDERALBNK", "AUBANK", "HDFCBANK", "BANDHANBNK", "YESBANK", "KOTAKBANK"
+        ],
+        "NIFTY RETAIL": [
+          "DMART", "KALYANKJIL", "TRENT"
+        ],
+        "NIFTY PHARMA": [
+          "LUPIN", "LAURUSLABS", "MANKIND", "SUNPHARMA", "GLENMARK", "TORNTPHARM", "BIOCON", "PPLPHARMA", "ALKEM", "AUROPHARMA", "SYNGENE", "CIPLA", "DIVISLAB", "ZYDUSLIFE", "DRREDDY"
+        ],
+        "NIFTY AUTO": [
+          "EXIDEIND", "MOTHERSON", "BHARATFORG", "TIINDIA", "UNOMINDA", "BAJAJ-AUTO", "BOSCHLTD", "SONACOMS", "ASHOKLEY", "TMPV", "M&M", "EICHERMOT", "HEROMOTOCO", "TVSMOTOR", "MARUTI"
+        ],
+        "NIFTY HEALTHCARE": [
+          "APOLLOHOSP", "FORTIS", "MAXHEALTH"
+        ],
+        "NIFTY FMCG": [
+          "DABUR", "ITC", "NESTLEIND", "HINDUNILVR", "TATACONSUM", "VBL", "UNITDSPR", "COLPAL", "BRITANNIA", "GODREJCP", "PATANJALI", "JUBLFOOD", "MARICO"
+        ],
+        "NIFTY PRIVATEBANK": [
+          "RBLBANK"
+        ],
+        "NIFTY OIL&GAS": [
+          "HINDPETRO", "IOC", "BPCL", "RELIANCE", "PETRONET", "GAIL", "OIL", "ONGC"
+        ],
+        "OTHER": [
+          "HUDCO", "INOXWIND"
+        ],
+        "NIFTY PSUBANK": [
+          "INDIANB", "UNIONBANK", "CANBK", "BANKINDIA", "PNB", "BANKBARODA"
+        ],
+        "NIFTY SERVICES": [
+          "INDHOTEL"
+        ]
+      };
+
+      // ---------- lookup for symbol -> sector (uppercase)
+      const symbolToSector = new Map();
+      let totalStockCount = 0;
+      for (const [sector, stocks] of Object.entries(stockSectors)) {
+        totalStockCount += stocks.length;
+        for (const stock of stocks) {
+          symbolToSector.set(stock.toUpperCase(), sector);
+        }
+      }
+
+      // ---------- DOM elements
+      const symbolInput = document.getElementById('symbolInput');
+      const sectorInput = document.getElementById('sectorInput');
+      const searchSymbolBtn = document.getElementById('searchSymbolBtn');
+      const searchSectorBtn = document.getElementById('searchSectorBtn');
+      const symbolResultDiv = document.getElementById('symbolResult');
+      const sectorResultDiv = document.getElementById('sectorResult');
+      const catalogContainer = document.getElementById('catalogContainer');
+      const stockCountBadge = document.getElementById('stockCountBadge');
+
+      // ---------- Function to select all text on focus
+      function selectTextOnFocus(inputElement) {
+        inputElement.addEventListener('focus', function () {
+          // Use setTimeout to ensure the selection happens after the focus event
+          setTimeout(() => {
+            this.select();
+          }, 0);
+        });
+      }
+
+      // Apply select all on focus to both inputs
+      selectTextOnFocus(symbolInput);
+      selectTextOnFocus(sectorInput);
+
+      // ---------- render catalog (all sectors minimal)
+      function renderCatalog() {
+        let html = '';
+        const sortedSectors = Object.keys(stockSectors).sort();
+        for (const sector of sortedSectors) {
+          const stocks = stockSectors[sector] || [];
+          const shortList = stocks.slice(0, 4).join(', ') + (stocks.length > 4 ? '…' : '');
+          html += `<div class="tile-item"><span style="font-weight:600;">${sector}</span> <strong>${stocks.length}</strong><br><span style="font-size:0.7rem; color:#38658f;">${shortList}</span></div>`;
+        }
+        catalogContainer.innerHTML = html;
+        stockCountBadge.textContent = `${totalStockCount} stocks`;
+      }
+
+      // ---------- handle symbol search
+      function searchBySymbol() {
+        const raw = symbolInput.value.trim();
+        if (!raw) {
+          symbolResultDiv.innerHTML = `<span style="color:#7b94b0;">🔍 enter a symbol</span>`;
+          return;
+        }
+        const upperSym = raw.toUpperCase();
+        const sector = symbolToSector.get(upperSym);
+        if (sector) {
+          symbolResultDiv.innerHTML = `
+        <div style="margin-bottom:0.2rem; text-align:center;"><span style="font-weight:600;">Sector for stock symbol : ${upperSym}</span>  <span class="sector-badge-sm ">${sector}</span></div>
+        
+      `;
+        } else {
+          symbolResultDiv.innerHTML = `<div class="error-msg-sm">❌ symbol "${raw}" not found</div>`;
+        }
+      }
+
+      // ---------- handle sector search (list stocks)
+      function searchBySector() {
+        const rawSector = sectorInput.value.trim();
+        if (!rawSector) {
+          sectorResultDiv.innerHTML = `<span style="color:#7b94b0;">🏷️ enter sector name</span>`;
+          return;
+        }
+        // case-insensitive match (user may type 'niftyit' or 'NIFTYIT')
+        const matchedKey = Object.keys(stockSectors).find(
+          key => key.toUpperCase() === rawSector.toUpperCase()
+        );
+        if (!matchedKey) {
+          sectorResultDiv.innerHTML = `<div class="error-msg-sm">⚠️ sector "${rawSector}" not found</div>`;
+          return;
+        }
+        const stocks = stockSectors[matchedKey];
+        if (!stocks || stocks.length === 0) {
+          sectorResultDiv.innerHTML = `<div>sector ${matchedKey} has no stocks</div>`;
+          return;
+        }
+        // show stocks as chips
+        const chips = stocks.map(s => `<span class="stock-chip">${s}</span>`).join('');
+        sectorResultDiv.innerHTML = `
+      <div style="margin-bottom:0.3rem; display:flex; justify-content:space-between;">
+        <span><strong>${matchedKey}</strong> (${stocks.length})</span>
+      </div>
+      <div class="stock-list-sm">${chips}</div>
+    `;
+      }
+
+      // ----- event listeners
+      searchSymbolBtn.addEventListener('click', searchBySymbol);
+      searchSectorBtn.addEventListener('click', searchBySector);
+
+      // enter keys
+      symbolInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBySymbol(); });
+      sectorInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBySector(); });
+
+      // optional: prefill examples for clarity (but keep them small)
+      symbolInput.placeholder = "e.g. TCS, HDFCBANK, nykaa";
+      sectorInput.placeholder = "e.g. NIFTYIT, OTHER, NIFTYBANK";
+
+      // init catalog
+      renderCatalog();
+
+      // set tiny initial message (empty results)
+      // (already placeholder)
+    })();
+  </script>
+</body>
+
+</html>
